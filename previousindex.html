@@ -378,7 +378,7 @@
 
     /* Section Headings */
     section {
-      padding: 80px 0;
+      padding: 10px 0;
     }
 
     .section-header {
@@ -413,9 +413,10 @@
     }
 
     /* Functionalities Grid */
-    .bg-soft {
+   .bg-soft {
       background-color: #f8fafc;
     }
+
 
     .services-grid {
       display: grid;
@@ -511,7 +512,7 @@
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 28px;
     }
 
@@ -766,6 +767,7 @@
       grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
       gap: 36px;
       margin-bottom: 45px;
+	  font-weight:bold;
     }
 
     .footer-brand img {
@@ -942,49 +944,33 @@
         </div>
       </div>
 
-      <div class="hero-card">
-        <h3>Core Supply Capabilities</h3>
-        <ul>
-          <li><span class="check-icon">&#10003;</span> <span><strong>Telecom Infrastructure Poles:</strong> Octagonal, SP1-SP10 Tubular, Galvanized &amp; Painted Steel Poles</span></li>
-          <li><span class="check-icon">&#10003;</span> <span> <strong>Underground Ducting:</strong>HDPE Duct Coils And DWC Pipes In Various Sizes 6mm To 500mm</span></li>
-          <li><span class="check-icon">&#10003;</span> <span><strong>Optical Fibre &amp; Connectivity:</strong> Single/Multi-mode OFC, CAT5 and CAT6 Patch Cords &amp; SFP-ONT</span></li>
-          <li><span class="check-icon">&#10003;</span> <span><strong>Active Networking:</strong> Enterprise Routers, SFP Transceivers, GPON/EPON ONUs</span></li>
-		  <li><span class="check-icon">&#10003;</span> <span>Tubular Poles GI ,Tubular Poles MS,410SP1,410SP3,410SP13</span></li>
-		  <li><span class="check-icon">&#10003;</span> <span>MS BIS</span></li>
-		  <li><span class="check-icon">&#10003;</span> <span>Universal Pole Bracket</span></li>
-		  <li><span class="check-icon">&#10003;</span> <span>Jubilee Clamp/Pole Ring 18* SS202</span></li>
-          <li><span class="check-icon">&#10003;</span> <span>We Are Supplying Materials In PAN India</span></li>
-		  <li><span class="check-icon">&#10003;</span> <span>CCTV And Intercom Installation</span></li>
+     <div class="hero-card" >
+         <h3>Core Supply Capabilities</h3>
+         <ul>
+           <li ng-repeat="item in capabilities">
+              <span class="check-icon">&#10003;</span>
+                 <span>
+                  <strong ng-if="item.title">{{item.title }} </strong>{{item.description }}
+                </span>
+           </li>
         </ul>
-      </div>
+     </div>
+
     </div>
   </section>
 
-  <div class="container pillars">
-    <div class="pillars-grid">
-      <div class="pillar-box">
-        <div class="pillar-icon">OEM</div>
-        <div>
-          <h4>Major Brand Assurance</h4>
-          <p>Genuine OEM-certified telecom &amp; networking hardware.</p>
-        </div>
-      </div>
-      <div class="pillar-box">
-        <div class="pillar-icon">JIT</div>
-        <div>
-          <h4>Just-In-Time Bulk Supply</h4>
-          <p>Streamlined dispatch for turnkey infrastructure rollouts.</p>
-        </div>
-      </div>
-      <div class="pillar-box">
-       <!--  <div class="pillar-icon">ISO</div> -->
-        <div>
-          <h4>Standardized Quality</h4>
-          <p>Tested poles, ducts, and fibre built for harsh field conditions.</p>
-        </div>
+ <div class="container pillars">
+  <div class="pillars-grid">
+    <div class="pillar-box" ng-repeat="pillar in pillars">
+      <div class="pillar-icon">{{ pillar.icon }}</div>
+      <div>
+        <h4>{{ pillar.title }}</h4>
+        <p>{{ pillar.description }}</p>
       </div>
     </div>
   </div>
+</div>
+
 
   <section id="about">
     <div class="container">
@@ -1002,8 +988,8 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Functionalities of {{ company.name }}</span>
-        <h2>End-to-End Telecom &amp; Utility Hardware Supply</h2>
-        <p>Complete procurement solutions covering outdoor structural poles, underground cable protection, and active networking gear.</p>
+        <h2>{{functionalityheader}}</h2>
+        <p>{{functionalityheadertext}}</p>
       </div>
 
       <div class="services-grid">
@@ -1088,28 +1074,15 @@
             <h3>Tell Us About Your Project Requirements</h3>
             <p>Share your Bill of Materials (BOM) for poles, HDPE/DWC pipes, optical fibre, patch cords, SFPs, routers, or ONUs. Our team will respond within 8 hours.</p>
             <ul class="info-list">
-              <li>
-                <span class="info-badge">LOC</span>
-                <div>
-                  <strong>Head Office</strong><br />
-                  <span>{{ company.address }}</span>
-                </div>
-              </li>
-              <li>
-                <span class="info-badge">TEL</span>
-                <div>
-                  <strong>Call / WhatsApp</strong><br />
-                  <span>{{ company.phone }}</span>
-                </div>
-              </li>
-              <li>
-                <span class="info-badge">MAIL</span>
-                <div>
-                  <strong>Email Sales</strong><br />
-                  <span>{{ company.email }}</span>
-                </div>
-              </li>
+                 <li ng-repeat="item in companyDetails">
+                      <span class="info-badge">{{ item.badge }}</span>
+                                <div>
+                                   <strong>{{ item.label }}</strong><br />
+                                   <span>{{ item.value }}</span>
+                                 </div>
+                   </li>
             </ul>
+
           </div>
           <div>
             <strong>{{ company.name }}</strong> &mdash; <em>{{ company.tagline }}</em>
@@ -1164,7 +1137,9 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img ng-src="{{ company.logoPath }}" alt="GSS Corporation Logo" onerror="this.style.display='none';" />
-          <p>Trusted B2B supplier of utility poles, HDPE/DWC conduits, optical fibre, patch cords, SFPs, routers, ONUs, and data transfer hardware across India.</p>
+          <p>{{footertext}}</p>
+		  <label>{{companyDetails[companyDetails.length-1].label}}</label>
+		  <p>{{companyDetails[companyDetails.length-1].value}}</p>
         </div>
 
         <div class="footer-col">
@@ -1213,83 +1188,177 @@
   <!-- ========================================================= -->
   <!-- ANGULARJS CONTROLLER & CENTRAL IMAGE/DATA CONFIGURATION   -->
   <!-- ========================================================= -->
-  <script>
+     <script>
     var app = angular.module('gssApp', []);
 
-    app.controller('MainController', function($scope, $interval) {
+    app.controller('MainController', function($scope, $interval, $window) {
       
-      // 1. CENTRAL IMAGE FOLDER PATH (Change to 'images/' if images are inside an images folder)
+      // 1. CENTRAL IMAGE FOLDER PATH
       var IMAGE_BASE_PATH = 'assets/images/'; 
+
+      // UI Menu State
+      $scope.mobileMenuOpen = false;
 
       // 2. COMPANY DETAILS & LOGO PATH
       $scope.company = {
         name: 'GSS CORPORATION',
         tagline: 'Connecting Technology. Empowering India.',
         logoPath: IMAGE_BASE_PATH + 'logo.jpeg',
-        address: '206/B, JODHPUR GARDENS,KOLKATA, WEST BENGAL, 700045',
+        address: '206/B, JODHPUR GARDENS, KOLKATA, WEST BENGAL, 700045',
         phone: '9147405003 / 8777578503',
-        email: 'gsscorporation26@gmail.com'
+        whatsappNumber: '919147405003',
+        email: 'gsscorporation26@gmail.com',
+		gstin:'19ACIFM9435D1ZY'
       };
 
-      // 3. DYNAMIC PRODUCT GALLERY ITEMS (Add/Edit image paths right here!)
+      // 3. DYNAMIC PRODUCT GALLERY ITEMS (All 15 Images Mapped to 3 Categories)
       $scope.products = [
+        // --- CATEGORY 1: CCTV POLE ---
         {
-          title: 'Hot-Dip Galvanized Octagonal Poles',
-          category: 'poles',
-          badge: 'Poles',
-          imagePath: IMAGE_BASE_PATH + 'poles1.jpg',
-          description: 'High-tensile tapered octagonal steel poles with superior wind-load resistance for telecom masts, highway, and smart-city lighting.'
+          title: 'Hot-Dip Galvanized CCTV Surveillance Pole',
+          category: 'OCTAGONAL POLE',
+          badge: 'OCTAGONAL POLE',
+          imagePath: IMAGE_BASE_PATH + 'octagonalgalvanisedpoles.jpeg',
+          description: 'The design highlights: - Heavy-duty galvanized octagonal poles - Strong and durable construction - Corrosion-resistant finish - Flanged base plate with bolt holes - Telecom overhead cable and infrastructure applications - Suitable for CCTV, and Smart city projects'
+        },
+		{
+          title: '7Mtr. Octagonal Pole',
+          category: 'OCTAGONAL POLE',
+          badge: 'OCTAGONAL POLE',
+          imagePath: IMAGE_BASE_PATH + 'octagonalpole.jpeg',
+          description: '7 Mtr. Octagonal Pole – Key Advantages: Strong octagonal structure for enhanced mechanical strength. Hot-dip galvanized finish for corrosion protection. Better resistance to outdoor weather conditions. Designed to support CCTV cameras and accessories. Suitable for street lighting and telecom infrastructure. Strong base flange for secure foundation mounting. Low maintenance and long service life. Suitable for smart city and surveillance projects.'
         },
         {
-          title: 'Flanged Galvanized Tubular Poles',
-          category: 'poles',
-          badge: 'Poles',
-          imagePath: IMAGE_BASE_PATH + 'poles2.jpg',
-          description: 'Heavy-duty base-plate flanged steel poles engineered for rapid bolt-down installation in telecom and CCTV surveillance networks.'
+          title: 'Flanged Base-Plate CCTV Pole',
+          category: 'CCTV POLE',
+          badge: 'CCTV POLE',
+          imagePath: IMAGE_BASE_PATH + 'cctv2.jpeg',
+          description: 'Heavy-duty flanged tubular pole with reinforced base plate for rapid foundation bolt-down installation in high-wind zones.'
         },
         {
-          title: 'HDPE Telecom Duct Coils',
-          category: 'pipes',
-          badge: 'HDPE Coils',
-          imagePath: IMAGE_BASE_PATH + 'poles3.jpg',
-          description: 'Flexible, crush-resistant High-Density Polyethylene coils designed for trenchless HDD and underground optical fibre cable blowing.'
+          title: 'GI Tubular Poles ',
+          category: 'GI TUBULAR POLE',
+          badge: 'GI TUBULAR POLE',
+          imagePath: IMAGE_BASE_PATH + 'steeltubularpole.jpeg',
+          description: 'The design features: - Galvanized tubular poles - GI Tubular Poles – Telecom & CCTV Infrastructure - Hot Dip Galvanized Tubular Poles - 7 Mtr, 9 Mtr and 11 Mtr available as per requirement - CCTV Camera Mounting Poles - Telecom Infrastructure overhead Poles - Customised Diameter, Thickness and Height - Technical Specifications Available on Request'
         },
-      <!--   { -->
-          <!-- title: 'GI Pipes & Structural Poles (Bulk Stock)', -->
-         <!--  category: 'poles',-->
-         <!--  badge: 'Bulk Stock', --> 
-          <!-- imagePath: IMAGE_BASE_PATH + 'poles4.jpg', -->
-         <!--  description: 'Ready warehouse inventory of standard-length galvanized iron pipes and utility poles for immediate commercial and EPC dispatch.' -->
-        <!-- }, -->
+        //{
+         // title: 'Heavy-Duty Highway & Industrial CCTV Mast',
+         // category: 'CCTV POLE',
+          //badge: 'CCTV POLE',
+         // imagePath: IMAGE_BASE_PATH + 'cctv4.jpeg',
+          //description: 'IS-standard compliant galvanized pole designed for long-term durability across industrial perimeters, highways, and PSU projects.'
+        //},
+
+        // --- CATEGORY 2: DWC PIPE ---
         {
-          title: 'Anti-Corrosive Coated Tubular Poles',
-          category: 'poles',
-          badge: 'Coated Poles',
-          imagePath: IMAGE_BASE_PATH + 'poles5.jpg',
-          description: 'Stepped steel tubular poles finished with red-oxide primer and protective bitumen base coating for extended underground soil durability.'
-        },
-        {
-          title: 'Double-Wall Corrugated (DWC) Pipes',
-          category: 'pipes',
-          badge: 'DWC Pipes',
-          imagePath: IMAGE_BASE_PATH + 'poles6.jpg',
-          description: 'High ring-stiffness corrugated outer wall with smooth inner lining for effortless underground telecom and power cable pulling.'
+          title: 'Double-Wall Corrugated (DWC) Telecom Duct',
+          category: 'DWC PIPE',
+          badge: 'DWC PIPE',
+          imagePath: IMAGE_BASE_PATH + 'dwc1.jpeg',
+          description: 'High ring-stiffness corrugated exterior with smooth low-friction inner wall for effortless underground optical fibre cable pulling.'
         },
         {
-          title: 'Heavy-Duty Underground Cable Conduits',
-          category: 'pipes',
-          badge: 'DWC Conduits',
-          imagePath: IMAGE_BASE_PATH + 'poles7.jpg',
-          description: 'IS-standard compliant DWC ducts with coupler sockets ensuring watertight jointing and long-term mechanical protection.'
+          title: 'Heavy-Duty Underground DWC Conduit Pipe',
+          category: 'DWC PIPE',
+          badge: 'DWC PIPE',
+          imagePath: IMAGE_BASE_PATH + 'dwc2.jpeg',
+          description: 'Crush-resistant HDPE Double-Wall Corrugated duct engineered to protect underground power and telecom cables against soil loads.'
+        },
+        {
+          title: 'IS-Standard DWC Cable Protection Pipe',
+          category: 'DWC PIPE',
+          badge: 'DWC PIPE',
+          imagePath: IMAGE_BASE_PATH + 'dwc3.jpeg',
+          description: 'Lightweight, flexible corrugated ducting available in multiple diameters for rapid trench laying and municipal utility rollouts.'
+        },
+        {
+          title: 'Coupler-Socketed DWC Ducting System',
+          category: 'DWC PIPE',
+          badge: 'DWC PIPE',
+          imagePath: IMAGE_BASE_PATH + 'dwc4.jpeg',
+          description: 'Precision-molded DWC pipes supplied with watertight coupler joints and sealing rings for moisture-free underground routing.'
+        },
+        {
+          title: 'High-Stiffness DWC Power & OFC Conduit',
+          category: 'DWC PIPE',
+          badge: 'DWC PIPE',
+          imagePath: IMAGE_BASE_PATH + 'dwc5.jpeg',
+          description: 'Anti-rodent, chemical-resistant double-wall pipe built for harsh underground civil engineering and EPC infrastructure.'
+        },
+        {
+          title: 'Bulk Coil & Straight-Length DWC Pipes',
+          category: 'DWC PIPE',
+          badge: 'DWC PIPE',
+          imagePath: IMAGE_BASE_PATH + 'dwc6.jpeg',
+          description: 'Ready-to-dispatch bulk stock of DWC underground conduits for broadband operators, smart cities, and highway networks.'
+        },
+        {
+          title: 'Multi-Size DWC Underground Ducting',
+          category: 'DWC PIPE',
+          badge: 'DWC PIPE',
+          imagePath: IMAGE_BASE_PATH + 'dwc7.jpeg',
+          description: 'Durable high-density corrugated conduits ensuring long-term mechanical protection for buried fibre and electrical lines.'
+        },
+
+        // --- CATEGORY 3: HDPE DUCT 40/33 ---
+        {
+          title: 'HDPE Telecom Duct 40/33mm Coil',
+          category: 'HDPE DUCT 40/33',
+          badge: 'HDPE DUCT 40/33',
+          imagePath: IMAGE_BASE_PATH + 'hdpeduct1.jpeg',
+          description: '40mm OD / 33mm ID Permanently Lubricated (PLB) HDPE telecom duct coil engineered for long-distance optical fibre cable blowing.'
+        },
+        {
+          title: 'PLB HDPE 40/33 Underground OFC Duct',
+          category: 'HDPE DUCT 40/33',
+          badge: 'HDPE DUCT 40/33',
+          imagePath: IMAGE_BASE_PATH + 'hdpeduct2.jpeg',
+          description: 'Silicon-core inner lining reduces friction during high-speed air-assisted fibre blowing across ISP backbone networks.'
+        },
+        {
+          title: 'Trenchless HDD HDPE Duct 40/33mm',
+          category: 'HDPE DUCT 40/33',
+          badge: 'HDPE DUCT 40/33',
+          imagePath: IMAGE_BASE_PATH + 'hdpeduct3.jpeg',
+          description: 'High-tensile, crush-proof 40/33mm polyethylene coil built to withstand Horizontal Directional Drilling (HDD) pulling stress.'
+        },
+        {
+          title: 'TEC-Compliant HDPE 40/33 Telecom Conduit',
+          category: 'HDPE DUCT 40/33',
+          badge: 'HDPE DUCT 40/33',
+          imagePath: IMAGE_BASE_PATH + 'hdpeduct4.jpeg',
+          description: 'UV-stabilized, high-density polyethylene coils supplied in standard bulk lengths for BharatNet, ISP, and government tenders.'
+        },
+		{
+          title: 'Server Rack',
+          category: 'SERVER RACK',
+          badge: 'SERVER RACK',
+          imagePath: IMAGE_BASE_PATH + 'serverrack.jpeg',
+          description: 'Premium Server/Network racks. Network switches and patch panels. Structured LAN and fibre cable management. Professional blue and yellow networking cables. UPS and equipment mounting. Suitable for ISP, FTTH, broadband, data centres and telecom infrastructure.'
+        },
+		{
+          title: 'CAT5 / CAT6 Copper Cable',
+          category: 'CAT5/CAT6 COPPER CABLE',
+          badge: 'CAT5/CAT6 COPPER CABLE',
+          imagePath: IMAGE_BASE_PATH + 'coppercable.jpeg',
+          description: 'COPPER CABLE SPECIFICATION: 100% copper cable rather than CCA (Copper Clad Aluminium). Reliable Connectivity. High-Speed Performance. Better Networking. Twisted-pair copper wiring. 250 MHz High Bandwidth. Gigabit Ethernet Support. Reduced Crosstalk. Ideal for Internet & LAN. IP CCTV & PoE Networking. IP CCTV Compatibility: Suitable for connecting IP cameras, NVRs and PoE network devices, subject to cable quality and PoE requirements.'
+        },
+		{
+          title: 'RTT POLE',
+          category: 'RTT POLE',
+          badge: 'RTT POLE',
+          imagePath: IMAGE_BASE_PATH + 'rooftoppole.jpeg',
+          description: 'Applications - \n- Mobile network infrastructure\n • Hight- 3 m, 6 m, 9 m, 12 m, 15 m (customizable)\n* Structural-grade MS steel\n* Tower Design- Angular steel / tubular steel\n* Bracing-\tCross bracing and horizontal members\n* Surface Treatment\tHot-Dip Galvanization\n* Antenna Mounting\tGI / MS antenna mounting brackets\n\n- Suitable for rooftop Telecom installations.\n- Supports multiple antenna mounting arrangements.\n- Hot-dip galvanization for corrosion protection.\n- Efficient utilization of rooftop space.\n- Customizable height and structural configuration.\n- Suitable for long-term outdoor applications.\n- Microwave antenna mounting.\n- Wireless broadband connectivity.\n- Internet service provider networks.\n- Communication and surveillance systems.'
         }
       ];
 
       // 4. FUNCTIONALITIES LIST
       $scope.functionalities = [
-        { code: '01', title: 'Octagonal & Tubular Poles', description: 'Hot-dip galvanized octagonal poles, swaged steel tubular poles, and anti-corrosive painted poles for street lighting and telecom deployment.', link: '#products', ctaText: 'View Specs' },
-        { code: '02', title: 'HDPE & DWC Conduit Pipes', description: 'High-density polyethylene coils and double-wall corrugated (DWC) underground duct pipes engineered for safe optical fibre routing.', link: '#products', ctaText: 'View Specs' },
+        { code: '01', title: 'Octagonal & Tubular Telecom - CCTV Poles', description: 'Hot-dip galvanized octagonal poles, swaged steel tubular poles, and anti-corrosive painted poles for street lighting and telecom deployment.', link: '#products', ctaText: 'View Specs' },
+        { code: '02', title: 'HDPE & DWC Conduit Pipes', description: 'High-density polyethylene coils and double-wall corrugated (DWC) underground duct pipes engineered for safe to protect electrical cables, optical fiber cables (OFC), Drainage & Sewerage. HDPE Duct Nominal Outside Diameter (OD) alongside internal diameter (Common ODs: 40, 50, 63, 78, 90 mm). ** DWC Pipe internal diameter (Common sizes: 100, 150, 200, 250, 300, 400, 500, 600+ mm).', link: '#products', ctaText: 'View Specs' },
         { code: '03', title: 'Telecom Optical Fibre', description: 'Armoured, unarmoured, ADSS, and FTTH drop optical fibre cables in major brands for high-bandwidth backbone and last-mile networks.', link: '#contact', ctaText: 'Enquire Bulk' },
-        { code: '04', title: 'Patch Cords & Accessories', description: 'Simplex and duplex LC, SC, FC, and ST fibre optic patch cords, pigtails, joint closures, and LIU racks with low insertion loss.', link: '#contact', ctaText: 'Enquire Bulk' },
+        { code: '04', title: 'Patch Cords & Accessories', description: 'All types of  simplex and duplex LC, SC, FC type fibre optic patch cords, pigtails, joint closers, Termination Box, LIU and all type of telecom Racks 6U, 9U, 42U available.', link: '#contact', ctaText: 'Enquire Bulk' },
         { code: '05', title: 'SFP Transceiver Modules', description: '1G, 10G, and 40G single-mode and multi-mode SFP/SFP+ optical transceivers compatible with all major enterprise switches and routers.', link: '#contact', ctaText: 'Enquire Bulk' },
         { code: '06', title: 'Routers & ONU Devices', description: 'Enterprise routers, GPON/EPON/XPON ONUs, ONTs, and dual-band CPE gateways sourced from industry-leading telecom manufacturers.', link: '#contact', ctaText: 'Enquire Bulk' },
         { code: '07', title: 'Data Transfer Items', description: 'Cat6/Cat6A structured cabling, media converters, PoE switches, racks, and high-speed data transfer hardware for enterprise setups.', link: '#contact', ctaText: 'Enquire Bulk' },
@@ -1316,8 +1385,14 @@
       // 6. FILTERING & UI INTERACTIVITY
       $scope.filterTabs = [
         { label: 'All Products', value: 'all' },
-        { label: 'Utility & Telecom Poles', value: 'poles' },
-        { label: 'HDPE & DWC Pipes', value: 'pipes' }
+        { label: 'CCTV POLE', value: 'CCTV POLE' },
+        { label: 'DWC PIPE', value: 'DWC PIPE' },
+        { label: 'HDPE DUCT 40/33', value: 'HDPE DUCT 40/33' },
+		{ label: 'GI TUBULAR POLE', value: 'GI TUBULAR POLE' },
+		{ label: 'SERVER RACK', value: 'SERVER RACK' },
+		{ label: 'CAT5/CAT6 COPPER CABLE', value: 'CAT5/CAT6 COPPER CABLE' },
+		{ label: 'OCTAGONAL POLE', value: 'OCTAGONAL POLE' },
+		{ label: 'RTT POLE', value: 'RTT POLE' }
       ];
       $scope.selectedCategory = 'all';
 
@@ -1332,11 +1407,11 @@
 
       // Rotating Hero Text via Angular $interval
       var phrases = [
-        'Utility & Telecom Poles',
-        'HDPE & DWC Conduit Pipes',
+        'CCTV & Telecom Poles',
+        'DWC Conduit Pipes',
+        'HDPE Duct 40/33 Coils',
         'Optical Fibre & Patch Cords',
-        'SFP, Routers & ONU Devices',
-        'Data Transfer Hardware'
+        'SFP, Routers & ONU Devices'
       ];
       var idx = 0;
       $scope.activeHeroPhrase = phrases[0];
@@ -1345,20 +1420,102 @@
         $scope.activeHeroPhrase = phrases[idx];
       }, 2800);
 
-      // Quote Form Handling & Auto-Prefill on Product Click
-      $scope.quoteForm = {};
-      $scope.formSubmitted = false;
+  // 7. QUOTE FORM HANDLING -> PRE-FILLED WHATSAPP MESSAGE
+$scope.quoteForm = {};
+$scope.formSubmitted = false;
+$scope.prefillQuote = function(product) {
+$scope.quoteForm.category = product.category;
+$scope.quoteForm.message = 'Requesting bulk quote for: ' + product.title + '. Quantity: ';
+};
+$scope.submitQuote = function() {
+var f = $scope.quoteForm || {};
+var lines = [
+'New B2B Quote Request - GSS Corporation',
+'----------------------------------',
+'Name: ' + (f.name || 'Not specified'),
+'Company: ' + (f.company || 'Not specified'),
+'Phone: ' + (f.phone || 'Not specified'),
+'Email: ' + (f.email || 'Not specified'),
+'Category: ' + (f.category || 'General Enquiry'),
+'Requirement / BOM: ' + (f.message || 'Please share product catalog & pricing.')
+];
+var encodedText = encodeURIComponent(lines.join('\n'));
+var whatsappUrl = 'http://wa.me/' + $scope.company.whatsappNumber + '?text=' + encodedText;
+$window.open(whatsappUrl, '_blank');
+$scope.formSubmitted = true;
+$scope.quoteForm = {};
+};
 
-      $scope.prefillQuote = function(product) {
-        $scope.quoteForm.category = product.category === 'poles' ? 'Poles' : 'Pipes';
-        $scope.quoteForm.message = 'Requesting bulk quote for: ' + product.title + '. Quantity: ';
-      };
+$scope.footertext='Trusted B2B supplier of telecom poles, HDPE/DWC conduits, optical fibre, patch cords, SFPs, routers, ONUs, and data transfer hardware with all telecom-networking infrastructure items available  across India';
 
-      $scope.submitQuote = function() {
-        $scope.formSubmitted = true;
-        $scope.quoteForm = {};
-      };
-    });
-  </script>
+$scope.capabilities = [
+      { 
+        title: 'Telecom Infrastructure Poles:', 
+        description: 'RTT poles,Octagonal, SP1-SP10 Tubular, Galvanized & Painted Steel Poles' 
+      },
+      { 
+        title: 'Underground Ducting:', 
+        description: 'HDPE Duct Coils And DWC Pipes In Various Sizes 40mm To 600+mm' 
+      },
+      { 
+        title: 'Optical Fibre & Connectivity:', 
+        description: 'Single/Multi-mode OFC, CAT5 and CAT6 Patch Cords & SFP-ONT' 
+      },
+      { 
+        title: 'Active Networking:', 
+        description: 'Enterprise Routers, SFP Transceivers, GPON/EPON ONUs' 
+      },
+      { 
+        description: 'Tubular Poles GI ,Tubular Poles MS,410SP1,410SP3,410SP13' 
+      },
+      { 
+        description: 'MS BIS' 
+      },
+      { 
+        description: 'Universal Pole Bracket' 
+      },
+      { 
+        description: 'Jubilee Clamp/Pole Ring 18* SS202' 
+      },
+      { 
+        description: 'We Are Supplying Materials In PAN India' 
+      },
+      { 
+        description: 'CCTV And Intercom Installation' 
+      }
+    ];
+
+ $scope.pillars = [
+    {
+      icon: 'OEM',
+      title: 'Major Brand Assurance',
+      description: 'Genuine OEM-certified telecom & networking hardware.'
+    },
+    {
+      icon: 'JIT',
+      title: 'Just-In-Time Bulk Supply',
+      description: 'Streamlined dispatch for turnkey infrastructure rollouts.'
+    },
+    {
+      icon: 'QA',
+      title: 'Standardized Quality',
+      description: 'Standardized Quality Tested telecom poles, ducts, and fibre built for harsh field conditions'
+    }
+  ];
+  
+  $scope.companyDetails = [
+    { badge: 'LOC',   label: 'Head Office',     value: $scope.company.address },
+    { badge: 'TEL',   label: 'Call / WhatsApp', value: $scope.company.phone },
+    { badge: 'MAIL',  label: 'Email Sales',     value: $scope.company.email },
+    { badge: 'GSTIN', label: 'GSTIN',           value: $scope.company.gstin }
+   ];
+
+  
+ $scope.functionalityheadertext='Complete procurement solutions covering outdoor structural telecom-cctv poles, underground cable protection, and active networking gear.'
+  $scope.functionalityheader='End-to-End Telecom & Utility Hardware Supply'
+
+});
+ </script>
+
 </body>
 </html>
