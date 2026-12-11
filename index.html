@@ -1382,8 +1382,8 @@
           'Category: ' + (f.category || 'General Enquiry'),
           'Requirement / BOM: ' + (f.message || 'Please share product catalog & pricing.')
         ];
-        var encodedText = encodeURIComponent(lines.join('
-'));
+        var encodedText = encodeURIComponent(lines.join('\n'));
+
         var whatsappUrl = 'https://wa.me/' + $scope.company.whatsappNumber + '?text=' + encodedText;
         $window.open(whatsappUrl, '_blank');
         $scope.formSubmitted = true;
