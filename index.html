@@ -8,7 +8,6 @@
 <meta name="keywords" content="GSS Corporation, HDPE Duct 40/33, DWC Pipe, Octagonal Pole, GI Tubular Pole, CCTV Pole, RTT Pole, Optical Fibre Cable, Patch Cords, SFP Modules, Kolkata Telecom Supplier" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://www.gsscorporation.in/" />
-
 <!-- Open Graph / Social Meta Tags -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="GSS Corporation | Telecom Poles, HDPE Duct &amp; DWC Pipes Supplier" />
@@ -16,7 +15,6 @@
 <meta property="og:url" content="https://www.gsscorporation.in/" />
 <meta property="og:site_name" content="GSS Corporation" />
 <meta property="og:image" content="https://www.gsscorporation.in/assets/images/logo.jpeg" />
-
 <!-- Structured Data (JSON-LD) for Search Engines -->
 <script type="application/ld+json">
   {
@@ -39,16 +37,63 @@
     },
     "areaServed": "IN",
     "makesOffer": [
-      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Hot-Dip Galvanized Octagonal & CCTV Poles" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "GI Tubular Poles (7M, 9M, 11M) & RTT Poles" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Double-Wall Corrugated (DWC) Conduit Pipes" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "HDPE Telecom Duct 40/33mm PLB Coils" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Optical Fibre Cables, Patch Cords & Server Racks" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "SFP Transceiver Modules, Routers, ONUs & CAT6 Cables" } }
+      {
+        "@type": "Offer",
+        "areaServed": "IN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Bulk Supply of Hot-Dip Galvanized Octagonal & CCTV Poles",
+          "serviceType": "B2B Telecom & Surveillance Infrastructure Supply"
+        }
+      },
+      {
+        "@type": "Offer",
+        "areaServed": "IN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Bulk Supply of GI Tubular Poles (7M, 9M, 11M) & RTT Poles",
+          "serviceType": "B2B Telecom Pole Supply"
+        }
+      },
+      {
+        "@type": "Offer",
+        "areaServed": "IN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Bulk Supply of Double-Wall Corrugated (DWC) Conduit Pipes",
+          "serviceType": "B2B Underground Cable Duct Supply"
+        }
+      },
+      {
+        "@type": "Offer",
+        "areaServed": "IN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Bulk Supply of HDPE Telecom Duct 40/33mm PLB Coils",
+          "serviceType": "B2B Optical Fibre Duct Supply"
+        }
+      },
+      {
+        "@type": "Offer",
+        "areaServed": "IN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Bulk Supply of Optical Fibre Cables, Patch Cords & Server Racks",
+          "serviceType": "B2B Passive Networking Hardware Supply"
+        }
+      },
+      {
+        "@type": "Offer",
+        "areaServed": "IN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Bulk Supply of SFP Transceiver Modules, Routers, ONUs & CAT6 Cables",
+          "serviceType": "B2B Active Networking Equipment Supply"
+        }
+      }
     ]
   }
 </script>
-
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
 <style>
     /* Hide raw AngularJS {{ }} bindings until compiled */
@@ -824,12 +869,10 @@
 </style>
 </head>
 <body ng-controller="MainController" ng-cloak>
-
 <!-- Static Crawl-Readable Summary (Ensures crawlers index core terms immediately before JS runs) -->
 <div class="seo-static-summary">
 <p>GSS Corporation (Kolkata, West Bengal) - Bulk B2B Telecom and Infrastructure Hardware Supplier across India. Products: Hot-Dip Galvanized Octagonal Poles, 7M Octagonal Poles, Flanged CCTV Surveillance Poles, GI Tubular Poles (7M, 9M, 11M), RTT Rooftop Telecom Poles, Double-Wall Corrugated (DWC) Conduit Pipes, HDPE Telecom Duct 40/33mm PLB Coils, Server Racks, CAT5/CAT6 100% Copper Cables, Optical Fibre Cables, Patch Cords, SFP Transceiver Modules, Enterprise Routers, and GPON/EPON ONU Devices. Address: 206/B, Jodhpur Gardens, Kolkata, West Bengal 700045. GSTIN: 19ACIFM9435D1ZY.</p>
 </div>
-
 <div class="top-bar">
 <div class="container">
 <div class="top-bar-left">
@@ -1113,7 +1156,6 @@
 <script>
     var app = angular.module('gssApp', []);
     app.controller('MainController', function($scope, $interval, $window) {
-
       // 1. CENTRAL IMAGE FOLDER PATH
       var IMAGE_BASE_PATH = 'assets/images/'; 
       // UI Menu State
@@ -1340,7 +1382,8 @@
           'Category: ' + (f.category || 'General Enquiry'),
           'Requirement / BOM: ' + (f.message || 'Please share product catalog & pricing.')
         ];
-        var encodedText = encodeURIComponent(lines.join('\n'));
+        var encodedText = encodeURIComponent(lines.join('
+'));
         var whatsappUrl = 'https://wa.me/' + $scope.company.whatsappNumber + '?text=' + encodedText;
         $window.open(whatsappUrl, '_blank');
         $scope.formSubmitted = true;
